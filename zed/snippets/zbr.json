@@ -9,6 +9,11 @@
     "body": "Zabs{${1:value}}",
     "description": "Returns the absolute value of the given number."
   },
+  "ZactionRow": {
+    "prefix": "ZactionRow",
+    "body": "ZactionRow{${1:component};${2:}}",
+    "description": "A Components V2 row that holds either 1 to 5 ZbuttonV2 buttons or a single select menu."
+  },
   "ZaddButton": {
     "prefix": "ZaddButton",
     "body": "ZaddButton{${1:newRow};${2:customID};${3:label};${4:style};${5:disabled};${6:emoji}}",
@@ -344,6 +349,11 @@
     "body": "ZbulkBan{${1:userIDs};${2:deleteDays};${3:reason}}",
     "description": "Bans multiple users in one call. Returns the count of successfully banned users."
   },
+  "ZbuttonV2": {
+    "prefix": "ZbuttonV2",
+    "body": "ZbuttonV2{${1:customID};${2:label};${3:style};${4:disabled};${5:emoji}}",
+    "description": "A button for ZactionRow or Zsection. Link buttons take a URL instead of a custom ID. Clicks run onInteraction like normal buttons."
+  },
   "ZbyteCount": {
     "prefix": "ZbyteCount",
     "body": "ZbyteCount{${1:text}}",
@@ -538,6 +548,11 @@
     "prefix": "ZcommandTrigger",
     "body": "ZcommandTrigger{}",
     "description": "Returns the trigger string of the currently executing command."
+  },
+  "Zcontainer": {
+    "prefix": "Zcontainer",
+    "body": "Zcontainer{${1:color};${2:component};${3:}}",
+    "description": "A Components V2 container that groups components with an optional accent colour. Use none for no colour."
   },
   "Zcooldown": {
     "prefix": "Zcooldown",
@@ -779,6 +794,11 @@
     "body": "ZeditThread{${1:threadID};${2:name};${3:archived};${4:archiveDuration};${5:locked};${6:slowmode}}",
     "description": "Edits one or more properties of an existing thread such as name, archived state, archive duration, lock status, and slowmode."
   },
+  "ZeditV2": {
+    "prefix": "ZeditV2",
+    "body": "ZeditV2{${1:channelID};${2:messageID};${3:component};${4:}}",
+    "description": "Replaces the components of an existing Components V2 message."
+  },
   "ZeditWebhookMessage": {
     "prefix": "ZeditWebhookMessage",
     "body": "ZeditWebhookMessage{${1:webhookID};${2:webhookToken};${3:messageID};${4:content}}",
@@ -877,7 +897,7 @@
   "ZeventInvite": {
     "prefix": "ZeventInvite",
     "body": "ZeventInvite{${1:eventID}}",
-    "description": "Returns a shareable invite URL for the scheduled event."
+    "description": "Returns a link to the scheduled event that members can share."
   },
   "ZeventName": {
     "prefix": "ZeventName",
@@ -902,7 +922,7 @@
   "ZeventUpdateStatus": {
     "prefix": "ZeventUpdateStatus",
     "body": "ZeventUpdateStatus{${1:eventID};${2:status}}",
-    "description": "Updates the status of a scheduled event."
+    "description": "Starts, ends or cancels a scheduled event. Status is active, completed or canceled."
   },
   "ZexecutionTime": {
     "prefix": "ZexecutionTime",
@@ -1609,6 +1629,16 @@
     "body": "Zmd5{${1:text}}",
     "description": "Returns the MD5 hash of the input text in hexadecimal."
   },
+  "ZmediaGallery": {
+    "prefix": "ZmediaGallery",
+    "body": "ZmediaGallery{${1:item};${2:}}",
+    "description": "A Components V2 gallery of 1 to 10 images made from ZmediaItem components."
+  },
+  "ZmediaItem": {
+    "prefix": "ZmediaItem",
+    "body": "ZmediaItem{${1:url};${2:description};${3:spoiler}}",
+    "description": "One image in a ZmediaGallery."
+  },
   "ZmemberFlags": {
     "prefix": "ZmemberFlags",
     "body": "ZmemberFlags{${1:userID};${2:flagName}}",
@@ -1628,6 +1658,11 @@
     "prefix": "ZmemberSearch",
     "body": "ZmemberSearch{${1:query};${2:limit}}",
     "description": "Searches guild members by username or nickname query string. Returns a comma-separated list of user IDs."
+  },
+  "ZmentionableSelectV2": {
+    "prefix": "ZmentionableSelectV2",
+    "body": "ZmentionableSelectV2{${1:customID};${2:placeholder};${3:minValues};${4:maxValues};${5:disabled}}",
+    "description": "A Components V2 select menu for choosing users and roles. Put it alone in a ZactionRow."
   },
   "Zmentioned": {
     "prefix": "Zmentioned",
@@ -1662,7 +1697,12 @@
   "ZmessageSnapshot": {
     "prefix": "ZmessageSnapshot",
     "body": "ZmessageSnapshot{${1:messageID};${2:fieldName}}",
-    "description": "Accesses snapshot data inside a forwarded message. Fields: content, author, attachments, embeds."
+    "description": "Reads the first snapshot of a forwarded message. Fields: content, timestamp, attachments, embeds."
+  },
+  "ZmessageV2": {
+    "prefix": "ZmessageV2",
+    "body": "ZmessageV2{${1:component};${2:}}",
+    "description": "Makes the reply a Components V2 message built from the given components. It cannot be combined with normal text, embeds, ZaddButton or select menus."
   },
   "Zmin": {
     "prefix": "Zmin",
@@ -1762,7 +1802,7 @@
   "ZonboardingSetMode": {
     "prefix": "ZonboardingSetMode",
     "body": "ZonboardingSetMode{${1:mode}}",
-    "description": "Sets the onboarding mode for the guild."
+    "description": "Sets the onboarding mode of the server. Use default or advanced."
   },
   "ZonlyAdmin": {
     "prefix": "ZonlyAdmin",
@@ -1901,8 +1941,8 @@
   },
   "ZpollAnswerDetails": {
     "prefix": "ZpollAnswerDetails",
-    "body": "ZpollAnswerDetails{${1:pollID};${2:answerID}}",
-    "description": "Returns JSON with answer text, emoji, and vote count for a specific answer in a poll."
+    "body": "ZpollAnswerDetails{${1:pollID};${2:answerID};${3:channelID}}",
+    "description": "Returns JSON with the text, emoji and vote count of one answer in a poll."
   },
   "ZpollAnswerVoters": {
     "prefix": "ZpollAnswerVoters",
@@ -1926,8 +1966,8 @@
   },
   "ZpollExpiration": {
     "prefix": "ZpollExpiration",
-    "body": "ZpollExpiration{${1:pollID};${2:endTime}}",
-    "description": "Gets or sets the poll's end timestamp."
+    "body": "ZpollExpiration{${1:pollID};${2:channelID}}",
+    "description": "Returns the end timestamp of a poll message, or nothing if it has none."
   },
   "ZpollGet": {
     "prefix": "ZpollGet",
@@ -2184,6 +2224,11 @@
     "body": "ZrolePosition{${1:roleID}}",
     "description": "Returns the hierarchy position of a role, defaulting to the author's top role if no ID is provided."
   },
+  "ZroleSelectV2": {
+    "prefix": "ZroleSelectV2",
+    "body": "ZroleSelectV2{${1:customID};${2:placeholder};${3:minValues};${4:maxValues};${5:disabled}}",
+    "description": "A Components V2 select menu for choosing roles. Put it alone in a ZactionRow."
+  },
   "Zroman": {
     "prefix": "Zroman",
     "body": "Zroman{${1:arg1}}",
@@ -2204,10 +2249,80 @@
     "body": "ZrulesChannelID{${1:guildID}}",
     "description": "Returns the ID of the rules channel in the guild, or an empty string if none is configured."
   },
+  "ZscheduleCancel": {
+    "prefix": "ZscheduleCancel",
+    "body": "ZscheduleCancel{${1:name}}",
+    "description": "Cancels a schedule by name."
+  },
+  "ZscheduleCron": {
+    "prefix": "ZscheduleCron",
+    "body": "ZscheduleCron{${1:name};${2:cron};${3:channelID};${4:data}}",
+    "description": "Runs the onSchedule event on a cron pattern (minute hour day month weekday) in the current timezone. Saving a name that already exists replaces it. A server can have 25 schedules. The optional data text, up to 1000 characters, is read in onSchedule with ZscheduleData."
+  },
+  "ZscheduleData": {
+    "prefix": "ZscheduleData",
+    "body": "ZscheduleData{${1:name}}",
+    "description": "Returns the data saved with a schedule. Inside onSchedule, with no name, it returns the data of the schedule that fired."
+  },
+  "ZscheduleEvery": {
+    "prefix": "ZscheduleEvery",
+    "body": "ZscheduleEvery{${1:name};${2:duration};${3:channelID};${4:data}}",
+    "description": "Runs the onSchedule event repeatedly on an interval. The shortest interval is 1 minute. The optional data text, up to 1000 characters, is read in onSchedule with ZscheduleData."
+  },
+  "ZscheduleExists": {
+    "prefix": "ZscheduleExists",
+    "body": "ZscheduleExists{${1:name}}",
+    "description": "Returns true if a schedule with this name exists in the server."
+  },
+  "ZscheduleList": {
+    "prefix": "ZscheduleList",
+    "body": "ZscheduleList{${1:separator}}",
+    "description": "Returns the names of all schedules in the server."
+  },
+  "ZscheduleName": {
+    "prefix": "ZscheduleName",
+    "body": "ZscheduleName{}",
+    "description": "Returns the name of the schedule that triggered the current onSchedule event."
+  },
+  "ZscheduleNext": {
+    "prefix": "ZscheduleNext",
+    "body": "ZscheduleNext{${1:name};${2:format}}",
+    "description": "Returns when a schedule runs next, as a Unix timestamp or formatted with a time format."
+  },
+  "ZscheduleOnce": {
+    "prefix": "ZscheduleOnce",
+    "body": "ZscheduleOnce{${1:name};${2:time};${3:channelID};${4:data}}",
+    "description": "Runs the onSchedule event one time, after a duration or at a Unix timestamp. The optional data text, up to 1000 characters, is read in onSchedule with ZscheduleData."
+  },
+  "ZschedulePause": {
+    "prefix": "ZschedulePause",
+    "body": "ZschedulePause{${1:name}}",
+    "description": "Pauses a schedule so it stops running until it is resumed."
+  },
+  "ZscheduleResume": {
+    "prefix": "ZscheduleResume",
+    "body": "ZscheduleResume{${1:name}}",
+    "description": "Resumes a paused schedule. Cron and interval schedules continue from the next time they are due. A paused one-time schedule whose time has passed runs right away."
+  },
   "Zsecond": {
     "prefix": "Zsecond",
     "body": "Zsecond{}",
     "description": "Returns the current second using the active timezone."
+  },
+  "Zsection": {
+    "prefix": "Zsection",
+    "body": "Zsection{${1:text};${2:};${3:accessory}}",
+    "description": "A Components V2 section with 1 to 3 text displays and one accessory, either a ZthumbnailV2 or a ZbuttonV2, as the last argument."
+  },
+  "ZselectOptionV2": {
+    "prefix": "ZselectOptionV2",
+    "body": "ZselectOptionV2{${1:label};${2:value};${3:description};${4:default};${5:emoji}}",
+    "description": "One option of a ZselectV2 menu."
+  },
+  "ZselectV2": {
+    "prefix": "ZselectV2",
+    "body": "ZselectV2{${1:customID};${2:placeholder};${3:minValues};${4:maxValues};${5:disabled};${6:option};${7:}}",
+    "description": "A Components V2 string select menu with 1 to 25 ZselectOptionV2 options. Put it alone in a ZactionRow. The chosen values are read like a normal select menu."
   },
   "ZsendEmbed": {
     "prefix": "ZsendEmbed",
@@ -2219,10 +2334,20 @@
     "body": "ZsendMessage{${1:channelID};${2:content};${3:returnID}}",
     "description": "Sends a message to the specified channel (or the current channel if omitted), and optionally returns the sent message's ID."
   },
+  "ZsendV2": {
+    "prefix": "ZsendV2",
+    "body": "ZsendV2{${1:channelID};${2:returnID};${3:component};${4:}}",
+    "description": "Sends a Components V2 message to a channel in this server. Returns the message ID when returnID is true."
+  },
   "ZsendWebhook": {
     "prefix": "ZsendWebhook",
     "body": "ZsendWebhook{${1:webhookURL};${2:index};${3:returnID}}",
     "description": "Sends the embed at the specified slot index via a Discord webhook URL, optionally returning the message ID."
+  },
+  "Zseparator": {
+    "prefix": "Zseparator",
+    "body": "Zseparator{${1:divider};${2:spacing}}",
+    "description": "A Components V2 divider with spacing between components."
   },
   "ZserverChannels": {
     "prefix": "ZserverChannels",
@@ -2579,6 +2704,11 @@
     "body": "ZtemplateName{${1:code}}",
     "description": "Returns the display name of a server template by its code."
   },
+  "ZtextDisplay": {
+    "prefix": "ZtextDisplay",
+    "body": "ZtextDisplay{${1:content}}",
+    "description": "A Components V2 block of markdown text."
+  },
   "ZtextSplit": {
     "prefix": "ZtextSplit",
     "body": "ZtextSplit{${1:text};${2:separator}}",
@@ -2649,6 +2779,11 @@
     "body": "Zthumbnail{${1:url};${2:index}}",
     "description": "Sets the thumbnail image URL on the specified embed slot."
   },
+  "ZthumbnailV2": {
+    "prefix": "ZthumbnailV2",
+    "body": "ZthumbnailV2{${1:url};${2:description};${3:spoiler}}",
+    "description": "A Components V2 thumbnail image, used as a section accessory."
+  },
   "Ztime": {
     "prefix": "Ztime",
     "body": "Ztime{${1:timezone}}",
@@ -2716,8 +2851,8 @@
   },
   "Ztype": {
     "prefix": "Ztype",
-    "body": "Ztype{${1:arg1}}",
-    "description": "Executes the Ztype function."
+    "body": "Ztype{${1:value}}",
+    "description": "Returns the kind of a value: number, boolean, json, string or empty."
   },
   "Zunban": {
     "prefix": "Zunban",
@@ -2828,6 +2963,11 @@
     "prefix": "ZuserRoles",
     "body": "ZuserRoles{${1:userID};${2:returnType};${3:separator}}",
     "description": "Returns a list of the specified user's roles joined by the given separator, with output format controlled by returnType."
+  },
+  "ZuserSelectV2": {
+    "prefix": "ZuserSelectV2",
+    "body": "ZuserSelectV2{${1:customID};${2:placeholder};${3:minValues};${4:maxValues};${5:disabled}}",
+    "description": "A Components V2 select menu for choosing users. Put it alone in a ZactionRow."
   },
   "ZuserSelfDeafened": {
     "prefix": "ZuserSelfDeafened",
