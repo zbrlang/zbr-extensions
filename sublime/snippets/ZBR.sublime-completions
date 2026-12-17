@@ -10,6 +10,10 @@
       "contents": "Zabs{${1:value}}"
     },
     {
+      "trigger": "ZactionRow\tA Components V2 row that holds either 1 to 5 ZbuttonV2 buttons or a single select menu.",
+      "contents": "ZactionRow{${1:component};${2:}}"
+    },
+    {
       "trigger": "ZaddButton\tAdds a button component to the bot's response.",
       "contents": "ZaddButton{${1:newRow};${2:customID};${3:label};${4:style};${5:disabled};${6:emoji}}"
     },
@@ -278,6 +282,10 @@
       "contents": "ZbulkBan{${1:userIDs};${2:deleteDays};${3:reason}}"
     },
     {
+      "trigger": "ZbuttonV2\tA button for ZactionRow or Zsection. Link buttons take a URL instead of a custom ID. Clicks run onInteraction like normal buttons.",
+      "contents": "ZbuttonV2{${1:customID};${2:label};${3:style};${4:disabled};${5:emoji}}"
+    },
+    {
       "trigger": "ZbyteCount\tReturns the number of UTF-8 bytes in the text.",
       "contents": "ZbyteCount{${1:text}}"
     },
@@ -432,6 +440,10 @@
     {
       "trigger": "ZcommandTrigger\tReturns the trigger string of the currently executing command.",
       "contents": "ZcommandTrigger{}"
+    },
+    {
+      "trigger": "Zcontainer\tA Components V2 container that groups components with an optional accent colour. Use none for no colour.",
+      "contents": "Zcontainer{${1:color};${2:component};${3:}}"
     },
     {
       "trigger": "Zcooldown\tApplies a per-user per-server cooldown that blocks re-use of the current command until the duration expires.",
@@ -626,6 +638,10 @@
       "contents": "ZeditThread{${1:threadID};${2:name};${3:archived};${4:archiveDuration};${5:locked};${6:slowmode}}"
     },
     {
+      "trigger": "ZeditV2\tReplaces the components of an existing Components V2 message.",
+      "contents": "ZeditV2{${1:channelID};${2:messageID};${3:component};${4:}}"
+    },
+    {
       "trigger": "ZeditWebhookMessage\tEdits a message sent by a webhook using the webhook token.",
       "contents": "ZeditWebhookMessage{${1:webhookID};${2:webhookToken};${3:messageID};${4:content}}"
     },
@@ -702,7 +718,7 @@
       "contents": "ZeventEnd{${1:eventID}}"
     },
     {
-      "trigger": "ZeventInvite\tReturns a shareable invite URL for the scheduled event.",
+      "trigger": "ZeventInvite\tReturns a link to the scheduled event that members can share.",
       "contents": "ZeventInvite{${1:eventID}}"
     },
     {
@@ -722,7 +738,7 @@
       "contents": "ZeventSubscribers{${1:eventID}}"
     },
     {
-      "trigger": "ZeventUpdateStatus\tUpdates the status of a scheduled event.",
+      "trigger": "ZeventUpdateStatus\tStarts, ends or cancels a scheduled event. Status is active, completed or canceled.",
       "contents": "ZeventUpdateStatus{${1:eventID};${2:status}}"
     },
     {
@@ -1290,6 +1306,14 @@
       "contents": "Zmd5{${1:text}}"
     },
     {
+      "trigger": "ZmediaGallery\tA Components V2 gallery of 1 to 10 images made from ZmediaItem components.",
+      "contents": "ZmediaGallery{${1:item};${2:}}"
+    },
+    {
+      "trigger": "ZmediaItem\tOne image in a ZmediaGallery.",
+      "contents": "ZmediaItem{${1:url};${2:description};${3:spoiler}}"
+    },
+    {
       "trigger": "ZmemberFlags\tReturns true or false whether a guild member has the specified flag set. Supported flags: BYPASSES_VERIFICATION, DID_REJOIN, COMPLETED_ONBOARDING, STARTED_ONBOARDING.",
       "contents": "ZmemberFlags{${1:userID};${2:flagName}}"
     },
@@ -1304,6 +1328,10 @@
     {
       "trigger": "ZmemberSearch\tSearches guild members by username or nickname query string. Returns a comma-separated list of user IDs.",
       "contents": "ZmemberSearch{${1:query};${2:limit}}"
+    },
+    {
+      "trigger": "ZmentionableSelectV2\tA Components V2 select menu for choosing users and roles. Put it alone in a ZactionRow.",
+      "contents": "ZmentionableSelectV2{${1:customID};${2:placeholder};${3:minValues};${4:maxValues};${5:disabled}}"
     },
     {
       "trigger": "Zmentioned\tReturns the user ID of the Nth mentioned user in the triggering message, optionally falling back to the author ID.",
@@ -1330,8 +1358,12 @@
       "contents": "ZmessageLink{${1:messageID};${2:channelID}}"
     },
     {
-      "trigger": "ZmessageSnapshot\tAccesses snapshot data inside a forwarded message. Fields: content, author, attachments, embeds.",
+      "trigger": "ZmessageSnapshot\tReads the first snapshot of a forwarded message. Fields: content, timestamp, attachments, embeds.",
       "contents": "ZmessageSnapshot{${1:messageID};${2:fieldName}}"
+    },
+    {
+      "trigger": "ZmessageV2\tMakes the reply a Components V2 message built from the given components. It cannot be combined with normal text, embeds, ZaddButton or select menus.",
+      "contents": "ZmessageV2{${1:component};${2:}}"
     },
     {
       "trigger": "Zmin\tReturns the smallest value among all provided numbers.",
@@ -1410,7 +1442,7 @@
       "contents": "ZonboardingSetEnabled{${1:enabled}}"
     },
     {
-      "trigger": "ZonboardingSetMode\tSets the onboarding mode for the guild.",
+      "trigger": "ZonboardingSetMode\tSets the onboarding mode of the server. Use default or advanced.",
       "contents": "ZonboardingSetMode{${1:mode}}"
     },
     {
@@ -1522,8 +1554,8 @@
       "contents": "ZpollAllowMultiselect{${1:true/false}}"
     },
     {
-      "trigger": "ZpollAnswerDetails\tReturns JSON with answer text, emoji, and vote count for a specific answer in a poll.",
-      "contents": "ZpollAnswerDetails{${1:pollID};${2:answerID}}"
+      "trigger": "ZpollAnswerDetails\tReturns JSON with the text, emoji and vote count of one answer in a poll.",
+      "contents": "ZpollAnswerDetails{${1:pollID};${2:answerID};${3:channelID}}"
     },
     {
       "trigger": "ZpollAnswerVoters\tReturns a list of users who voted for a specific poll answer.",
@@ -1542,8 +1574,8 @@
       "contents": "ZpollEnd{${1:messageID};${2:channelID}}"
     },
     {
-      "trigger": "ZpollExpiration\tGets or sets the poll's end timestamp.",
-      "contents": "ZpollExpiration{${1:pollID};${2:endTime}}"
+      "trigger": "ZpollExpiration\tReturns the end timestamp of a poll message, or nothing if it has none.",
+      "contents": "ZpollExpiration{${1:pollID};${2:channelID}}"
     },
     {
       "trigger": "ZpollGet\tGets poll details and current results for a message.",
@@ -1750,6 +1782,10 @@
       "contents": "ZrolePosition{${1:roleID}}"
     },
     {
+      "trigger": "ZroleSelectV2\tA Components V2 select menu for choosing roles. Put it alone in a ZactionRow.",
+      "contents": "ZroleSelectV2{${1:customID};${2:placeholder};${3:minValues};${4:maxValues};${5:disabled}}"
+    },
+    {
       "trigger": "Zroman\tExecutes the Zroman function.",
       "contents": "Zroman{${1:arg1}}"
     },
@@ -1766,8 +1802,64 @@
       "contents": "ZrulesChannelID{${1:guildID}}"
     },
     {
+      "trigger": "ZscheduleCancel\tCancels a schedule by name.",
+      "contents": "ZscheduleCancel{${1:name}}"
+    },
+    {
+      "trigger": "ZscheduleCron\tRuns the onSchedule event on a cron pattern (minute hour day month weekday) in the current timezone. Saving a name that already exists replaces it. A server can have 25 schedules. The optional data text, up to 1000 characters, is read in onSchedule with ZscheduleData.",
+      "contents": "ZscheduleCron{${1:name};${2:cron};${3:channelID};${4:data}}"
+    },
+    {
+      "trigger": "ZscheduleData\tReturns the data saved with a schedule. Inside onSchedule, with no name, it returns the data of the schedule that fired.",
+      "contents": "ZscheduleData{${1:name}}"
+    },
+    {
+      "trigger": "ZscheduleEvery\tRuns the onSchedule event repeatedly on an interval. The shortest interval is 1 minute. The optional data text, up to 1000 characters, is read in onSchedule with ZscheduleData.",
+      "contents": "ZscheduleEvery{${1:name};${2:duration};${3:channelID};${4:data}}"
+    },
+    {
+      "trigger": "ZscheduleExists\tReturns true if a schedule with this name exists in the server.",
+      "contents": "ZscheduleExists{${1:name}}"
+    },
+    {
+      "trigger": "ZscheduleList\tReturns the names of all schedules in the server.",
+      "contents": "ZscheduleList{${1:separator}}"
+    },
+    {
+      "trigger": "ZscheduleName\tReturns the name of the schedule that triggered the current onSchedule event.",
+      "contents": "ZscheduleName{}"
+    },
+    {
+      "trigger": "ZscheduleNext\tReturns when a schedule runs next, as a Unix timestamp or formatted with a time format.",
+      "contents": "ZscheduleNext{${1:name};${2:format}}"
+    },
+    {
+      "trigger": "ZscheduleOnce\tRuns the onSchedule event one time, after a duration or at a Unix timestamp. The optional data text, up to 1000 characters, is read in onSchedule with ZscheduleData.",
+      "contents": "ZscheduleOnce{${1:name};${2:time};${3:channelID};${4:data}}"
+    },
+    {
+      "trigger": "ZschedulePause\tPauses a schedule so it stops running until it is resumed.",
+      "contents": "ZschedulePause{${1:name}}"
+    },
+    {
+      "trigger": "ZscheduleResume\tResumes a paused schedule. Cron and interval schedules continue from the next time they are due. A paused one-time schedule whose time has passed runs right away.",
+      "contents": "ZscheduleResume{${1:name}}"
+    },
+    {
       "trigger": "Zsecond\tReturns the current second using the active timezone.",
       "contents": "Zsecond{}"
+    },
+    {
+      "trigger": "Zsection\tA Components V2 section with 1 to 3 text displays and one accessory, either a ZthumbnailV2 or a ZbuttonV2, as the last argument.",
+      "contents": "Zsection{${1:text};${2:};${3:accessory}}"
+    },
+    {
+      "trigger": "ZselectOptionV2\tOne option of a ZselectV2 menu.",
+      "contents": "ZselectOptionV2{${1:label};${2:value};${3:description};${4:default};${5:emoji}}"
+    },
+    {
+      "trigger": "ZselectV2\tA Components V2 string select menu with 1 to 25 ZselectOptionV2 options. Put it alone in a ZactionRow. The chosen values are read like a normal select menu.",
+      "contents": "ZselectV2{${1:customID};${2:placeholder};${3:minValues};${4:maxValues};${5:disabled};${6:option};${7:}}"
     },
     {
       "trigger": "ZsendEmbed\tSends the embed at the specified slot index to a Discord channel, optionally returning the sent message ID.",
@@ -1778,8 +1870,16 @@
       "contents": "ZsendMessage{${1:channelID};${2:content};${3:returnID}}"
     },
     {
+      "trigger": "ZsendV2\tSends a Components V2 message to a channel in this server. Returns the message ID when returnID is true.",
+      "contents": "ZsendV2{${1:channelID};${2:returnID};${3:component};${4:}}"
+    },
+    {
       "trigger": "ZsendWebhook\tSends the embed at the specified slot index via a Discord webhook URL, optionally returning the message ID.",
       "contents": "ZsendWebhook{${1:webhookURL};${2:index};${3:returnID}}"
+    },
+    {
+      "trigger": "Zseparator\tA Components V2 divider with spacing between components.",
+      "contents": "Zseparator{${1:divider};${2:spacing}}"
     },
     {
       "trigger": "ZserverChannels\tReturns a separator-joined list of channel IDs for the specified server.",
@@ -2066,6 +2166,10 @@
       "contents": "ZtemplateName{${1:code}}"
     },
     {
+      "trigger": "ZtextDisplay\tA Components V2 block of markdown text.",
+      "contents": "ZtextDisplay{${1:content}}"
+    },
+    {
       "trigger": "ZtextSplit\tSplits a string by a separator and stores the resulting elements for use with other split functions.",
       "contents": "ZtextSplit{${1:text};${2:separator}}"
     },
@@ -2122,6 +2226,10 @@
       "contents": "Zthumbnail{${1:url};${2:index}}"
     },
     {
+      "trigger": "ZthumbnailV2\tA Components V2 thumbnail image, used as a section accessory.",
+      "contents": "ZthumbnailV2{${1:url};${2:description};${3:spoiler}}"
+    },
+    {
       "trigger": "Ztime\tSets the active timezone for all subsequent date/time functions, or returns the current timezone name when called with no argument.",
       "contents": "Ztime{${1:timezone}}"
     },
@@ -2174,8 +2282,8 @@
       "contents": "ZtryRun{${1:code};${2:fallback}}"
     },
     {
-      "trigger": "Ztype\tExecutes the Ztype function.",
-      "contents": "Ztype{${1:arg1}}"
+      "trigger": "Ztype\tReturns the kind of a value: number, boolean, json, string or empty.",
+      "contents": "Ztype{${1:value}}"
     },
     {
       "trigger": "Zunban\tRemoves the ban for the specified user from the guild.",
@@ -2264,6 +2372,10 @@
     {
       "trigger": "ZuserRoles\tReturns a list of the specified user's roles joined by the given separator, with output format controlled by returnType.",
       "contents": "ZuserRoles{${1:userID};${2:returnType};${3:separator}}"
+    },
+    {
+      "trigger": "ZuserSelectV2\tA Components V2 select menu for choosing users. Put it alone in a ZactionRow.",
+      "contents": "ZuserSelectV2{${1:customID};${2:placeholder};${3:minValues};${4:maxValues};${5:disabled}}"
     },
     {
       "trigger": "ZuserSelfDeafened\tReturns true if the specified user has deafened themselves in voice, defaulting to the author.",
