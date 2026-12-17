@@ -12,6 +12,12 @@
     "url": "/docs/functions/math/Zabs"
   },
   {
+    "name": "ZactionRow",
+    "description": "A Components V2 row that holds either 1 to 5 ZbuttonV2 buttons or a single select menu.",
+    "type": "function",
+    "url": "/docs/functions/componentsv2/ZactionRow"
+  },
+  {
     "name": "ZaddButton",
     "description": "Adds a button component to the bot's response.",
     "type": "function",
@@ -414,6 +420,12 @@
     "url": "/docs/functions/utility/ZbulkBan"
   },
   {
+    "name": "ZbuttonV2",
+    "description": "A button for ZactionRow or Zsection. Link buttons take a URL instead of a custom ID. Clicks run onInteraction like normal buttons.",
+    "type": "function",
+    "url": "/docs/functions/componentsv2/ZbuttonV2"
+  },
+  {
     "name": "ZbyteCount",
     "description": "Returns the number of UTF-8 bytes in the text.",
     "type": "function",
@@ -646,6 +658,12 @@
     "description": "Returns the total number of commands loaded from the commands directory.",
     "type": "function",
     "url": "/docs/functions/bot/ZcommandsCount"
+  },
+  {
+    "name": "Zcontainer",
+    "description": "A Components V2 container that groups components with an optional accent colour. Use none for no colour.",
+    "type": "function",
+    "url": "/docs/functions/componentsv2/Zcontainer"
   },
   {
     "name": "Zcooldown",
@@ -936,6 +954,12 @@
     "url": "/docs/functions/threads/ZeditThread"
   },
   {
+    "name": "ZeditV2",
+    "description": "Replaces the components of an existing Components V2 message.",
+    "type": "function",
+    "url": "/docs/functions/componentsv2/ZeditV2"
+  },
+  {
     "name": "ZeditWebhookMessage",
     "description": "Edits a message sent by a webhook using the webhook token.",
     "type": "function",
@@ -1051,7 +1075,7 @@
   },
   {
     "name": "ZeventInvite",
-    "description": "Returns a shareable invite URL for the scheduled event.",
+    "description": "Returns a link to the scheduled event that members can share.",
     "type": "function",
     "url": "/docs/functions/events/ZeventInvite"
   },
@@ -1081,7 +1105,7 @@
   },
   {
     "name": "ZeventUpdateStatus",
-    "description": "Updates the status of a scheduled event.",
+    "description": "Starts, ends or cancels a scheduled event. Status is active, completed or canceled.",
     "type": "function",
     "url": "/docs/functions/events/ZeventUpdateStatus"
   },
@@ -1932,6 +1956,18 @@
     "url": "/docs/functions/utility/Zmd5"
   },
   {
+    "name": "ZmediaGallery",
+    "description": "A Components V2 gallery of 1 to 10 images made from ZmediaItem components.",
+    "type": "function",
+    "url": "/docs/functions/componentsv2/ZmediaGallery"
+  },
+  {
+    "name": "ZmediaItem",
+    "description": "One image in a ZmediaGallery.",
+    "type": "function",
+    "url": "/docs/functions/componentsv2/ZmediaItem"
+  },
+  {
     "name": "ZmemberFlags",
     "description": "Returns true or false whether a guild member has the specified flag set. Supported flags: BYPASSES_VERIFICATION, DID_REJOIN, COMPLETED_ONBOARDING, STARTED_ONBOARDING.",
     "type": "function",
@@ -1954,6 +1990,12 @@
     "description": "Returns the total number of members in the guild, or the count filtered by presence status.",
     "type": "function",
     "url": "/docs/functions/servers/ZmembersCount"
+  },
+  {
+    "name": "ZmentionableSelectV2",
+    "description": "A Components V2 select menu for choosing users and roles. Put it alone in a ZactionRow.",
+    "type": "function",
+    "url": "/docs/functions/componentsv2/ZmentionableSelectV2"
   },
   {
     "name": "Zmentioned",
@@ -1993,9 +2035,15 @@
   },
   {
     "name": "ZmessageSnapshot",
-    "description": "Accesses snapshot data inside a forwarded message. Fields: content, author, attachments, embeds.",
+    "description": "Reads the first snapshot of a forwarded message. Fields: content, timestamp, attachments, embeds.",
     "type": "function",
     "url": "/docs/functions/message/ZmessageSnapshot"
+  },
+  {
+    "name": "ZmessageV2",
+    "description": "Makes the reply a Components V2 message built from the given components. It cannot be combined with normal text, embeds, ZaddButton or select menus.",
+    "type": "function",
+    "url": "/docs/functions/componentsv2/ZmessageV2"
   },
   {
     "name": "Zmin",
@@ -2113,7 +2161,7 @@
   },
   {
     "name": "ZonboardingSetMode",
-    "description": "Sets the onboarding mode for the guild.",
+    "description": "Sets the onboarding mode of the server. Use default or advanced.",
     "type": "function",
     "url": "/docs/functions/onboarding/ZonboardingSetMode"
   },
@@ -2281,7 +2329,7 @@
   },
   {
     "name": "ZpollAnswerDetails",
-    "description": "Returns JSON with answer text, emoji, and vote count for a specific answer in a poll.",
+    "description": "Returns JSON with the text, emoji and vote count of one answer in a poll.",
     "type": "function",
     "url": "/docs/functions/polls/ZpollAnswerDetails"
   },
@@ -2311,7 +2359,7 @@
   },
   {
     "name": "ZpollExpiration",
-    "description": "Gets or sets the poll's end timestamp.",
+    "description": "Returns the end timestamp of a poll message, or nothing if it has none.",
     "type": "function",
     "url": "/docs/functions/polls/ZpollExpiration"
   },
@@ -2622,6 +2670,12 @@
     "url": "/docs/functions/roles/ZrolePosition"
   },
   {
+    "name": "ZroleSelectV2",
+    "description": "A Components V2 select menu for choosing roles. Put it alone in a ZactionRow.",
+    "type": "function",
+    "url": "/docs/functions/componentsv2/ZroleSelectV2"
+  },
+  {
     "name": "Zroman",
     "description": "Executes the Zroman function.",
     "type": "function",
@@ -2646,10 +2700,94 @@
     "url": "/docs/functions/channels/ZrulesChannelID"
   },
   {
+    "name": "ZscheduleCancel",
+    "description": "Cancels a schedule by name.",
+    "type": "function",
+    "url": "/docs/functions/schedule/ZscheduleCancel"
+  },
+  {
+    "name": "ZscheduleCron",
+    "description": "Runs the onSchedule event on a cron pattern (minute hour day month weekday) in the current timezone. Saving a name that already exists replaces it. A server can have 25 schedules. The optional data text, up to 1000 characters, is read in onSchedule with ZscheduleData.",
+    "type": "function",
+    "url": "/docs/functions/schedule/ZscheduleCron"
+  },
+  {
+    "name": "ZscheduleData",
+    "description": "Returns the data saved with a schedule. Inside onSchedule, with no name, it returns the data of the schedule that fired.",
+    "type": "function",
+    "url": "/docs/functions/schedule/ZscheduleData"
+  },
+  {
+    "name": "ZscheduleEvery",
+    "description": "Runs the onSchedule event repeatedly on an interval. The shortest interval is 1 minute. The optional data text, up to 1000 characters, is read in onSchedule with ZscheduleData.",
+    "type": "function",
+    "url": "/docs/functions/schedule/ZscheduleEvery"
+  },
+  {
+    "name": "ZscheduleExists",
+    "description": "Returns true if a schedule with this name exists in the server.",
+    "type": "function",
+    "url": "/docs/functions/schedule/ZscheduleExists"
+  },
+  {
+    "name": "ZscheduleList",
+    "description": "Returns the names of all schedules in the server.",
+    "type": "function",
+    "url": "/docs/functions/schedule/ZscheduleList"
+  },
+  {
+    "name": "ZscheduleName",
+    "description": "Returns the name of the schedule that triggered the current onSchedule event.",
+    "type": "function",
+    "url": "/docs/functions/schedule/ZscheduleName"
+  },
+  {
+    "name": "ZscheduleNext",
+    "description": "Returns when a schedule runs next, as a Unix timestamp or formatted with a time format.",
+    "type": "function",
+    "url": "/docs/functions/schedule/ZscheduleNext"
+  },
+  {
+    "name": "ZscheduleOnce",
+    "description": "Runs the onSchedule event one time, after a duration or at a Unix timestamp. The optional data text, up to 1000 characters, is read in onSchedule with ZscheduleData.",
+    "type": "function",
+    "url": "/docs/functions/schedule/ZscheduleOnce"
+  },
+  {
+    "name": "ZschedulePause",
+    "description": "Pauses a schedule so it stops running until it is resumed.",
+    "type": "function",
+    "url": "/docs/functions/schedule/ZschedulePause"
+  },
+  {
+    "name": "ZscheduleResume",
+    "description": "Resumes a paused schedule. Cron and interval schedules continue from the next time they are due. A paused one-time schedule whose time has passed runs right away.",
+    "type": "function",
+    "url": "/docs/functions/schedule/ZscheduleResume"
+  },
+  {
     "name": "Zsecond",
     "description": "Returns the current second using the active timezone.",
     "type": "function",
     "url": "/docs/functions/time/Zsecond"
+  },
+  {
+    "name": "Zsection",
+    "description": "A Components V2 section with 1 to 3 text displays and one accessory, either a ZthumbnailV2 or a ZbuttonV2, as the last argument.",
+    "type": "function",
+    "url": "/docs/functions/componentsv2/Zsection"
+  },
+  {
+    "name": "ZselectOptionV2",
+    "description": "One option of a ZselectV2 menu.",
+    "type": "function",
+    "url": "/docs/functions/componentsv2/ZselectOptionV2"
+  },
+  {
+    "name": "ZselectV2",
+    "description": "A Components V2 string select menu with 1 to 25 ZselectOptionV2 options. Put it alone in a ZactionRow. The chosen values are read like a normal select menu.",
+    "type": "function",
+    "url": "/docs/functions/componentsv2/ZselectV2"
   },
   {
     "name": "ZsendEmbed",
@@ -2664,10 +2802,22 @@
     "url": "/docs/functions/actions/ZsendMessage"
   },
   {
+    "name": "ZsendV2",
+    "description": "Sends a Components V2 message to a channel in this server. Returns the message ID when returnID is true.",
+    "type": "function",
+    "url": "/docs/functions/componentsv2/ZsendV2"
+  },
+  {
     "name": "ZsendWebhook",
     "description": "Sends the embed at the specified slot index via a Discord webhook URL, optionally returning the message ID.",
     "type": "function",
     "url": "/docs/functions/webhooks/ZsendWebhook"
+  },
+  {
+    "name": "Zseparator",
+    "description": "A Components V2 divider with spacing between components.",
+    "type": "function",
+    "url": "/docs/functions/componentsv2/Zseparator"
   },
   {
     "name": "ZserverChannels",
@@ -3096,6 +3246,12 @@
     "url": "/docs/functions/templates/ZtemplateName"
   },
   {
+    "name": "ZtextDisplay",
+    "description": "A Components V2 block of markdown text.",
+    "type": "function",
+    "url": "/docs/functions/componentsv2/ZtextDisplay"
+  },
+  {
     "name": "ZtextSplit",
     "description": "Splits a string by a separator and stores the resulting elements for use with other split functions.",
     "type": "function",
@@ -3180,6 +3336,12 @@
     "url": "/docs/functions/embeds/Zthumbnail"
   },
   {
+    "name": "ZthumbnailV2",
+    "description": "A Components V2 thumbnail image, used as a section accessory.",
+    "type": "function",
+    "url": "/docs/functions/componentsv2/ZthumbnailV2"
+  },
+  {
     "name": "Ztime",
     "description": "Sets the active timezone for all subsequent date/time functions, or returns the current timezone name when called with no argument.",
     "type": "function",
@@ -3259,7 +3421,7 @@
   },
   {
     "name": "Ztype",
-    "description": "Executes the Ztype function.",
+    "description": "Returns the kind of a value: number, boolean, json, string or empty.",
     "type": "function",
     "url": "/docs/functions/context/Ztype"
   },
@@ -3388,6 +3550,12 @@
     "description": "Returns a list of the specified user's roles joined by the given separator, with output format controlled by returnType.",
     "type": "function",
     "url": "/docs/functions/roles/ZuserRoles"
+  },
+  {
+    "name": "ZuserSelectV2",
+    "description": "A Components V2 select menu for choosing users. Put it alone in a ZactionRow.",
+    "type": "function",
+    "url": "/docs/functions/componentsv2/ZuserSelectV2"
   },
   {
     "name": "ZuserSelfDeafened",
@@ -3601,31 +3769,31 @@
   },
   {
     "name": "onAuditLogEntry",
-    "description": "Fires when an audit log entry is created in a guild. Requires the GUILD_MODERATION intent. Entry fields are read with Zoption{key}.",
+    "description": "Fires when an audit log entry is created in a guild. Requires the GUILD_MODERATION intent. Entry fields are read with `Zoption{key}`.",
     "type": "trigger",
     "url": "/docs/triggers/events/onAuditLogEntry"
   },
   {
     "name": "onAutomodAction",
-    "description": "Fires when an auto moderation rule takes action, such as blocking a message. Requires the AUTO_MODERATION_EXECUTION intent. Action fields are read with Zoption{key}.",
+    "description": "Fires when an auto moderation rule takes action, such as blocking a message. Requires the AUTO_MODERATION_EXECUTION intent. Action fields are read with `Zoption{key}`.",
     "type": "trigger",
     "url": "/docs/triggers/events/onAutomodAction"
   },
   {
     "name": "onAutomodRuleCreate",
-    "description": "Fires when an auto moderation rule is created. Requires the AUTO_MODERATION_CONFIGURATION intent. Rule fields are read with Zoption{key}.",
+    "description": "Fires when an auto moderation rule is created. Requires the AUTO_MODERATION_CONFIGURATION intent. Rule fields are read with `Zoption{key}`.",
     "type": "trigger",
     "url": "/docs/triggers/events/onAutomodRuleCreate"
   },
   {
     "name": "onAutomodRuleDelete",
-    "description": "Fires when an auto moderation rule is deleted. Requires the AUTO_MODERATION_CONFIGURATION intent. Rule fields are read with Zoption{key}.",
+    "description": "Fires when an auto moderation rule is deleted. Requires the AUTO_MODERATION_CONFIGURATION intent. Rule fields are read with `Zoption{key}`.",
     "type": "trigger",
     "url": "/docs/triggers/events/onAutomodRuleDelete"
   },
   {
     "name": "onAutomodRuleUpdate",
-    "description": "Fires when an auto moderation rule is updated. Requires the AUTO_MODERATION_CONFIGURATION intent. Rule fields are read with Zoption{key}.",
+    "description": "Fires when an auto moderation rule is updated. Requires the AUTO_MODERATION_CONFIGURATION intent. Rule fields are read with `Zoption{key}`.",
     "type": "trigger",
     "url": "/docs/triggers/events/onAutomodRuleUpdate"
   },
@@ -3684,10 +3852,58 @@
     "url": "/docs/triggers/events/onChannelUpdate"
   },
   {
+    "name": "onEmojiCreate",
+    "description": "Fires when a custom emoji is added to a guild. Requires the GUILD_EMOJIS_AND_STICKERS intent. Emoji fields are read with `Zoption{key}`.",
+    "type": "trigger",
+    "url": "/docs/triggers/events/onEmojiCreate"
+  },
+  {
+    "name": "onEmojiDelete",
+    "description": "Fires when a custom emoji is removed from a guild. Requires the GUILD_EMOJIS_AND_STICKERS intent. Emoji fields are read with `Zoption{key}`.",
+    "type": "trigger",
+    "url": "/docs/triggers/events/onEmojiDelete"
+  },
+  {
+    "name": "onEmojiUpdate",
+    "description": "Fires when a custom emoji is renamed. Requires the GUILD_EMOJIS_AND_STICKERS intent. Emoji fields are read with `Zoption{key}`.",
+    "type": "trigger",
+    "url": "/docs/triggers/events/onEmojiUpdate"
+  },
+  {
+    "name": "onEntitlementCreate",
+    "description": "Fires when a user or server gets an entitlement to one of your SKUs, such as a purchase or a subscription. Entitlement fields are read with `Zoption{key}`.",
+    "type": "trigger",
+    "url": "/docs/triggers/events/onEntitlementCreate"
+  },
+  {
+    "name": "onEntitlementDelete",
+    "description": "Fires when an entitlement is removed. Entitlement fields are read with `Zoption{key}`.",
+    "type": "trigger",
+    "url": "/docs/triggers/events/onEntitlementDelete"
+  },
+  {
+    "name": "onEntitlementUpdate",
+    "description": "Fires when an entitlement changes, such as a subscription renewing. Entitlement fields are read with `Zoption{key}`.",
+    "type": "trigger",
+    "url": "/docs/triggers/events/onEntitlementUpdate"
+  },
+  {
     "name": "onGuildUpdate",
     "description": "Fires when guild information is updated.",
     "type": "trigger",
     "url": "/docs/triggers/events/onGuildUpdate"
+  },
+  {
+    "name": "onInviteCreate",
+    "description": "Fires when an invite is created. Requires the GUILD_INVITES intent. Invite fields are read with `Zoption{key}`.",
+    "type": "trigger",
+    "url": "/docs/triggers/events/onInviteCreate"
+  },
+  {
+    "name": "onInviteDelete",
+    "description": "Fires when an invite is deleted or expires. Requires the GUILD_INVITES intent.",
+    "type": "trigger",
+    "url": "/docs/triggers/events/onInviteDelete"
   },
   {
     "name": "onMemberJoin",
@@ -3702,6 +3918,18 @@
     "url": "/docs/triggers/events/onMemberLeave"
   },
   {
+    "name": "onMemberTimeout",
+    "description": "Fires when a member is timed out. Requires the GUILD_MEMBERS intent. Only fires when the member was cached before the change. The timeout end is read with `Zoption{until}`.",
+    "type": "trigger",
+    "url": "/docs/triggers/events/onMemberTimeout"
+  },
+  {
+    "name": "onMemberTimeoutRemove",
+    "description": "Fires when a member's timeout ends early or is removed. Requires the GUILD_MEMBERS intent. Only fires when the member was cached before the change.",
+    "type": "trigger",
+    "url": "/docs/triggers/events/onMemberTimeoutRemove"
+  },
+  {
     "name": "onMemberUpdate",
     "description": "Fires when a member's information is updated (nickname, roles, etc.).",
     "type": "trigger",
@@ -3712,6 +3940,12 @@
     "description": "Fires when any message is sent in a channel the bot can see.",
     "type": "trigger",
     "url": "/docs/triggers/events/onMessage"
+  },
+  {
+    "name": "onMessageBulkDelete",
+    "description": "Fires when many messages are deleted at once, such as by a purge. Requires the GUILD_MESSAGES intent. Details are read with `Zoption{key}`.",
+    "type": "trigger",
+    "url": "/docs/triggers/events/onMessageBulkDelete"
   },
   {
     "name": "onMessageDelete",
@@ -3727,21 +3961,33 @@
   },
   {
     "name": "onPollVoteAdd",
-    "description": "Fires when a user votes on a poll. Requires the GUILD_MESSAGE_POLLS intent. Poll fields are read with Zoption{key}.",
+    "description": "Fires when a user votes on a poll. Requires the GUILD_MESSAGE_POLLS intent. Poll fields are read with `Zoption{key}`.",
     "type": "trigger",
     "url": "/docs/triggers/events/onPollVoteAdd"
   },
   {
     "name": "onPollVoteRemove",
-    "description": "Fires when a user removes their vote from a poll. Requires the GUILD_MESSAGE_POLLS intent. Poll fields are read with Zoption{key}.",
+    "description": "Fires when a user removes their vote from a poll. Requires the GUILD_MESSAGE_POLLS intent. Poll fields are read with `Zoption{key}`.",
     "type": "trigger",
     "url": "/docs/triggers/events/onPollVoteRemove"
+  },
+  {
+    "name": "onPresenceUpdate",
+    "description": "Fires when a member's status or activity changes. Requires the GUILD_PRESENCES intent. This fires very often on large servers, so keep the code short. Details are read with `Zoption{key}`.",
+    "type": "trigger",
+    "url": "/docs/triggers/events/onPresenceUpdate"
   },
   {
     "name": "onReactionAdd",
     "description": "Fires when a reaction is added to a message.",
     "type": "trigger",
     "url": "/docs/triggers/events/onReactionAdd"
+  },
+  {
+    "name": "onReactionClear",
+    "description": "Fires when all reactions are removed from a message. Requires the GUILD_MESSAGE_REACTIONS intent.",
+    "type": "trigger",
+    "url": "/docs/triggers/events/onReactionClear"
   },
   {
     "name": "onReactionRemove",
@@ -3768,45 +4014,99 @@
     "url": "/docs/triggers/events/onRoleUpdate"
   },
   {
+    "name": "onSchedule",
+    "description": "Fires when a schedule made with ZscheduleCron, ZscheduleEvery or ZscheduleOnce runs. The schedule name is read with `ZscheduleName` or `Zoption{name}`.",
+    "type": "trigger",
+    "url": "/docs/triggers/events/onSchedule"
+  },
+  {
+    "name": "onScheduledEventCreate",
+    "description": "Fires when a scheduled event is created. Requires the GUILD_SCHEDULED_EVENTS intent. Event fields are read with `Zoption{key}`.",
+    "type": "trigger",
+    "url": "/docs/triggers/events/onScheduledEventCreate"
+  },
+  {
+    "name": "onScheduledEventDelete",
+    "description": "Fires when a scheduled event is deleted. Requires the GUILD_SCHEDULED_EVENTS intent. Event fields are read with `Zoption{key}`.",
+    "type": "trigger",
+    "url": "/docs/triggers/events/onScheduledEventDelete"
+  },
+  {
+    "name": "onScheduledEventUpdate",
+    "description": "Fires when a scheduled event is edited or changes status. Requires the GUILD_SCHEDULED_EVENTS intent. Event fields are read with `Zoption{key}`.",
+    "type": "trigger",
+    "url": "/docs/triggers/events/onScheduledEventUpdate"
+  },
+  {
+    "name": "onScheduledEventUserAdd",
+    "description": "Fires when a user marks interest in a scheduled event. Requires the GUILD_SCHEDULED_EVENTS intent.",
+    "type": "trigger",
+    "url": "/docs/triggers/events/onScheduledEventUserAdd"
+  },
+  {
+    "name": "onScheduledEventUserRemove",
+    "description": "Fires when a user removes interest from a scheduled event. Requires the GUILD_SCHEDULED_EVENTS intent.",
+    "type": "trigger",
+    "url": "/docs/triggers/events/onScheduledEventUserRemove"
+  },
+  {
     "name": "onStageInstanceCreate",
-    "description": "Fires when a stage instance starts. Requires the GUILDS intent. Stage fields are read with Zoption{key}.",
+    "description": "Fires when a stage instance starts. Requires the GUILDS intent. Stage fields are read with `Zoption{key}`.",
     "type": "trigger",
     "url": "/docs/triggers/events/onStageInstanceCreate"
   },
   {
     "name": "onStageInstanceDelete",
-    "description": "Fires when a stage instance ends. Requires the GUILDS intent. Stage fields are read with Zoption{key}.",
+    "description": "Fires when a stage instance ends. Requires the GUILDS intent. Stage fields are read with `Zoption{key}`.",
     "type": "trigger",
     "url": "/docs/triggers/events/onStageInstanceDelete"
   },
   {
     "name": "onStageInstanceUpdate",
-    "description": "Fires when a stage instance has its topic or privacy level changed. Requires the GUILDS intent. Stage fields are read with Zoption{key}.",
+    "description": "Fires when a stage instance has its topic or privacy level changed. Requires the GUILDS intent. Stage fields are read with `Zoption{key}`.",
     "type": "trigger",
     "url": "/docs/triggers/events/onStageInstanceUpdate"
   },
   {
+    "name": "onStickerUpdate",
+    "description": "Fires when a guild sticker is added, edited or removed. Requires the GUILD_EMOJIS_AND_STICKERS intent. Sticker fields are read with `Zoption{key}`.",
+    "type": "trigger",
+    "url": "/docs/triggers/events/onStickerUpdate"
+  },
+  {
     "name": "onThreadCreate",
-    "description": "Fires when a thread is created. Requires the GUILDS intent. Thread fields are read with Zoption{key}.",
+    "description": "Fires when a thread is created. Requires the GUILDS intent. Thread fields are read with `Zoption{key}`.",
     "type": "trigger",
     "url": "/docs/triggers/events/onThreadCreate"
   },
   {
     "name": "onThreadDelete",
-    "description": "Fires when a thread is deleted. Requires the GUILDS intent. Thread fields are read with Zoption{key}.",
+    "description": "Fires when a thread is deleted. Requires the GUILDS intent. Thread fields are read with `Zoption{key}`.",
     "type": "trigger",
     "url": "/docs/triggers/events/onThreadDelete"
   },
   {
     "name": "onThreadUpdate",
-    "description": "Fires when a thread is updated, such as being renamed, archived, or locked. Requires the GUILDS intent. Thread fields are read with Zoption{key}.",
+    "description": "Fires when a thread is updated, such as being renamed, archived, or locked. Requires the GUILDS intent. Thread fields are read with `Zoption{key}`.",
     "type": "trigger",
     "url": "/docs/triggers/events/onThreadUpdate"
+  },
+  {
+    "name": "onTypingStart",
+    "description": "Fires when a user starts typing. Requires the GUILD_MESSAGE_TYPING intent. This fires very often on busy servers, so keep the code short.",
+    "type": "trigger",
+    "url": "/docs/triggers/events/onTypingStart"
   },
   {
     "name": "onVoiceStateUpdate",
     "description": "Fires when a user joins, leaves, or moves voice channels.",
     "type": "trigger",
     "url": "/docs/triggers/events/onVoiceStateUpdate"
+  },
+  {
+    "name": "onWebhookUpdate",
+    "description": "Fires when a channel's webhooks are created, edited or deleted. Requires the GUILD_WEBHOOKS intent.",
+    "type": "trigger",
+    "url": "/docs/triggers/events/onWebhookUpdate"
   }
 ]
